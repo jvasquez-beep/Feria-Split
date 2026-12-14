@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeriaSplit — Divisor de Gastos de Emprendimiento</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FeriaSplit</h1>
+      <p class="subtitle">Organiza y reparte equitativamente los gastos de tu feria de emprendimiento</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Agregar Gasto</h2>
+        <form id="expense-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="payer">Integrante que pagó</label>
+              <input type="text" id="payer" placeholder="Ej. Ana" required />
+            </div>
+            <div class="form-group">
+              <label for="description">Concepto del gasto</label>
+              <input type="text" id="description" placeholder="Ej. Manteles y decoración" required />
+            </div>
+            <div class="form-group">
+              <label for="amount">Monto ($)</label>
+              <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Agregar gasto</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>2. Registro de Gastos</h2>
+          <button id="clear-btn" class="btn-secondary" type="button">Limpiar todo</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="expenses-table">
+            <thead>
+              <tr>
+                <th>Integrante</th>
+                <th>Concepto</th>
+                <th>Monto ($)</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-body">
+              <tr class="empty-row">
+                <td colspan="4">Aún no hay gastos registrados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card results-card">
+        <h2>3. Resumen y Liquidación</h2>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <span class="stat-label">Gasto Total</span>
+            <span class="stat-value" id="total-amount">$0.00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Integrantes</span>
+            <span class="stat-value" id="people-count">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Cuota por Persona</span>
+            <span class="stat-value" id="per-person">$0.00</span>
+          </div>
+        </div>
+
+        <div class="balances-section">
+          <h3>Balance por Integrante</h3>
+          <ul id="balances-list" class="styled-list">
+            <li class="muted">Agrega gastos para ver el balance individual.</li>
+          </ul>
+        </div>
+
+        <div class="settlements-section">
+          <h3>¿Quién le paga a quién?</h3>
+          <ul id="settlements-list" class="styled-list">
+            <li class="muted">Agrega gastos para calcular las transferencias sugeridas.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
